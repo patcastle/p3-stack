@@ -142,6 +142,40 @@ function parseLeanVersionOutput(text: string): string | undefined {
   return m ? `v${m[1]}` : undefined;
 }
 
+// `lake --version` prints Lake's own version first: "Lake version 5.0.0-src+abc (Lean version 4.34.1)".
+function parseLakeLeanVersionOutput(text: string): string | undefined {
+  const m = text.match(/\(Lean version\s+(\d+\.\d+\.\d+(?:-[A-Za-z0-9._-]+)?)\)/);
+  return m ? `v${m[1]}` : undefined;
+}
+
+async function verifyLakeVersion(input: {
+  lake: string;
+  env: NodeJS.ProcessEnv;
+  cwd: string;
+  wanted: string;
+  source: string;
+  signal: AbortSignal | undefined;
+}): Promise<void> {
+  const probe = await runChild({
+    file: input.lake,
+    args: ["--version"],
+    cwd: input.cwd,
+    env: input.env,
+    signal: input.signal,
+  });
+  if (probe.status !== 0 || probe.error) {
+    throw new Error(
+      `${input.source} failed \`lake --version\`: ${probe.stderr.trim() || probe.error?.message || `exit ${probe.status}`}`,
+    );
+  }
+  const found = parseLakeLeanVersionOutput(probe.stdout);
+  if (found !== input.wanted) {
+    throw new Error(
+      `${input.source} has a Lake built for Lean ${found ?? "unknown"}, but statechart requires ${input.wanted}.`,
+    );
+  }
+}
+
 async function verifyLeanVersion(input: {
   lean: string;
   env: NodeJS.ProcessEnv;
@@ -176,7 +210,8 @@ async function resolveToolchain(input: {
   signal: AbortSignal | undefined;
 }): Promise<Toolchain> {
   const wanted = input.pinnedVersion ? assertSupportedLean(input.pinnedVersion) : SUPPORTED_LEAN;
-  const sysroot = process.env.LEAN_SYSROOT;
+  // Absolute: the probes and Lake run from the package directory, not the caller's.
+  const sysroot = process.env.LEAN_SYSROOT ? path.resolve(process.env.LEAN_SYSROOT) : undefined;
   if (sysroot) {
     const binDir = path.join(sysroot, "bin");
     const lean = path.join(binDir, binName("lean"));
@@ -184,9 +219,17 @@ async function resolveToolchain(input: {
     if (!fs.existsSync(lean) || !fs.existsSync(lake)) {
       throw new Error(`LEAN_SYSROOT=${sysroot} is missing bin/lean or bin/lake.`);
     }
-    const env = withBinDir(binDir, process.env);
+    const env = { ...withBinDir(binDir, process.env), LEAN_SYSROOT: sysroot };
     await verifyLeanVersion({
       lean,
+      env,
+      cwd: input.pkgDir,
+      wanted,
+      source: `LEAN_SYSROOT=${sysroot}`,
+      signal: input.signal,
+    });
+    await verifyLakeVersion({
+      lake,
       env,
       cwd: input.pkgDir,
       wanted,
@@ -218,6 +261,12 @@ async function resolveToolchain(input: {
       signal: input.signal,
     });
     if (lakeProbe.status === 0 && !lakeProbe.error) {
+      const lakeLean = parseLakeLeanVersionOutput(lakeProbe.stdout);
+      if (lakeLean !== wanted) {
+        throw new Error(
+          `Lake on PATH is built for Lean ${lakeLean ?? "unknown"}, but statechart requires ${wanted}. Set LEAN_SYSROOT to a ${wanted} toolchain.`,
+        );
+      }
       return { lean: "lean", lake: "lake", env: process.env };
     }
   }
@@ -267,6 +316,14 @@ async function resolveToolchain(input: {
           const env = withBinDir(binDir, process.env);
           await verifyLeanVersion({
             lean,
+            env,
+            cwd: input.pkgDir,
+            wanted,
+            source: `mise toolchain ${toolSpec}`,
+            signal: input.signal,
+          });
+          await verifyLakeVersion({
+            lake,
             env,
             cwd: input.pkgDir,
             wanted,
