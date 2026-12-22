@@ -94,7 +94,7 @@ Lead with the user's outcome. Report the evidence, the decisions that changed th
 
 ## Playbooks
 
-A playbook records a route that worked before. Read the one that matches, keep its outcome and its proof, and skip, reorder or replace its steps when you have a better way. The authorization, merge and landing steps in Babysit, Shipping and Autopilot are not optional. Use **figure-it-out** for multi-day programs, or when you want a designed workflow. Use T3's `schedule_task` and worktree tools when the operator asks for those capabilities. Use the Authoring a skill playbook for skill edits.
+A playbook records a route that worked before. Read the one that matches, keep its outcome and its proof, and skip, reorder or replace its steps when you have a better way. Never skip a step, in any playbook, that asks for approval, protects user data, or verifies, merges or lands a PR. That includes every such step in Babysit, Shipping and Autopilot, the checks before deletion in Worktree cleanup, and the operator's go in Multi-phase plan. Use **figure-it-out** for multi-day programs, or when you want a designed workflow. Use T3's `schedule_task` and worktree tools when the operator asks for those capabilities. Use the Authoring a skill playbook for skill edits.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y.
 - **Bug fix.** A reported defect to reproduce, root-cause, and fix with runtime evidence.
