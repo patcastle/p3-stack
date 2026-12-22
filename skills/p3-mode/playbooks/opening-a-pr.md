@@ -1,6 +1,6 @@
 ### Opening a PR
 
-Work on an isolated branch from trunk. In T3, use the existing worktree, or use `delegate_task` with `isolation: "worktree"` for a separate child checkout. Keep unrelated work out. Make small, landable commits. Use **unslop** before committing and **no-comments** before review.
+Work on an isolated branch from trunk. In T3, use the existing worktree, or use `delegate_task` with `isolation: "worktree"` for a separate child checkout. Keep unrelated work out. Make small, landable commits. Use **unslop** before committing, and **no-comments** when the diff adds many comments.
 
 Use a `type(scope): subject` title. Keep the body under 40 lines with these headings in order, dropping empty ones: **Why**, **What changed**, **Scope**, **Tradeoffs**, **Blast Radius**, **Verification**. State what the checks proved and link longer evidence.
 

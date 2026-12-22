@@ -14,9 +14,9 @@ Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's a
 
 - State the user's goal and the smallest change that would meet it. Start work once the goal is clear.
 - Name the data shape first for code. Apply **principle-model-the-domain**.
-- Use **architect** to sketch cross-boundary changes. Use **arena** for large or contested designs and **interrogate** for adversarial review.
+- Pick the route yourself. **architect** helps with a cross-boundary change, **arena** with a large or contested design, and **interrogate** with a risky change. None is required unless the brief or the user asks for it.
 - Use **swarm** for races, slices, and coverage matrices when parallel work is authorized.
-- Write with **unslop** and **technical-writing**. Use **no-comments** before review.
+- Write with **unslop** and **technical-writing**. Use **no-comments** when the diff adds many comments.
 - Prove changes on the real surface. Use `preview_*` for browser work or `device_*` for simulators. Reproduce a reported bug on the matching surface before fixing it.
 - Apply **benchmark-checklist** before reporting measurements.
 - Route PR status and review requests to **Babysit**. Route a request to land a stack to **Shipping**.
@@ -94,7 +94,7 @@ Lead with the user's outcome. Report the evidence, the decisions that changed th
 
 ## Playbooks
 
-Match a playbook and copy its steps into a todo list. Use **figure-it-out** when no playbook fits, for large or cross-cutting work, and for multi-day programs. Use T3's `schedule_task` and worktree tools when the operator asks for those capabilities. Use the Authoring a skill playbook for skill edits.
+A playbook records a route that worked before. Read the one that matches, keep its outcome and its proof, and skip, reorder or replace its steps when you have a better way. Never skip a step, in any playbook, that asks for approval, protects user data, or verifies, merges or lands a PR. That includes every such step in Babysit, Shipping and Autopilot, the checks before deletion in Worktree cleanup, and the operator's go in Multi-phase plan. Use **figure-it-out** for multi-day programs, or when you want a designed workflow. Use T3's `schedule_task` and worktree tools when the operator asks for those capabilities. Use the Authoring a skill playbook for skill edits.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y.
 - **Bug fix.** A reported defect to reproduce, root-cause, and fix with runtime evidence.
