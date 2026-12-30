@@ -29,7 +29,7 @@ If zero prose survives Step 2, or if you are reviewing a single short file whose
 
 Follow the [Eval playbook](../p3-mode/playbooks/eval.md) of the **p3-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.
 
-Run each replicate as its own `delegate_task` with `mode: "async"`, `isolation: "worktree"` and a brief that stands alone. A child checkout starts from your current commit, so each brief names its condition's commit and has the child run `git checkout --detach <commit>` first. Keep the condition label out of the brief and the commit message.
+Run each replicate as its own `delegate_task` with `mode: "async"`, `isolation: "worktree"` and a brief that stands alone. A child checkout starts from your current commit and loads its root instructions and skill list before reading the brief. So check out the condition's commit yourself, delegate its replicates, confirm each child checkout is at that commit, then move to the next condition and restore your branch at the end. Keep the condition label out of the brief and the commit message.
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
