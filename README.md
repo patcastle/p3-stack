@@ -33,7 +33,7 @@ cd p3-stack
 
 ## Skills
 
-architect, arena, automate-me, benchmark-checklist, blast-radius, bro, correct, create-formal-verification-skill, create-verification-skill, figure-it-out, how, in-your-own-words, interrogate, ketchup, ketchup-video, maintain-formal-verification-skill, maintain-verification-skill, make-bot-ui, no-comments, p3-help, recall, reflect, reframe, setup-p3, sharpen, show-me-your-work, statechart, swarm, tdd, teach, technical-writing, typescript-best-practices, unslop, why.
+architect, arena, automate-me, benchmark-checklist, blast-radius, bro, correct, create-formal-verification-skill, create-verification-skill, figure-it-out, how, in-your-own-words, interrogate, ketchup, ketchup-video, maintain-formal-verification-skill, maintain-verification-skill, make-bot-ui, no-comments, no-prose, p3-help, recall, reflect, reframe, setup-p3, sharpen, show-me-your-work, statechart, swarm, tdd, teach, technical-writing, typescript-best-practices, unslop, why.
 
 `statechart` ships its TLA+ and Lean 4 to Mermaid compilers in `skills/statechart/scripts/`. It needs Node 22.18+, Bun, or Deno. TLA+ models also need Java and `tla2tools.jar`, found through `mise` or the `TLA2TOOLS` and `JAVA` environment variables. Lean 4 proofs need Lean v4.34.1, found through `LEAN_SYSROOT`, `PATH`, or `mise`.
 
@@ -43,4 +43,4 @@ The twenty-four principle skills are indexed inside `p3-mode` and referenced by 
 
 ## Credit
 
-p3-stack adapts [pstack](https://github.com/cursor/plugins/tree/main/pstack) by [poteto](https://x.com/poteto). It tracks pstack 0.15.49 ([cursor/plugins 4d5593e](https://github.com/cursor/plugins/commit/4d5593ed7f5d978ab643800443aad3d8c131d289)). The skills, principles, and language are hers; the T3 Code rewiring is this repo's. MIT, see [LICENSE](LICENSE).
+p3-stack adapts [pstack](https://github.com/cursor/plugins/tree/main/pstack) by [poteto](https://x.com/poteto). It tracks pstack 0.15.51 ([cursor/plugins aa9d1dfe](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb)). The skills, principles, and language are hers; the T3 Code rewiring is this repo's. MIT, see [LICENSE](LICENSE).
