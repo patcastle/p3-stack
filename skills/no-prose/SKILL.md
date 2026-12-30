@@ -29,7 +29,7 @@ If zero prose survives Step 2, or if you are reviewing a single short file whose
 
 Follow the [Eval playbook](../p3-mode/playbooks/eval.md) of the **p3-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.
 
-Run each replicate as its own `delegate_task` with `mode: "async"`, `isolation: "worktree"` and a brief that stands alone.
+Run each replicate as its own `delegate_task` with `mode: "async"`, `isolation: "worktree"` and a brief that stands alone. A child checkout starts from your current commit, so each brief names its condition's commit and has the child run `git checkout --detach <commit>` first. Keep the condition label out of the brief and the commit message.
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
@@ -37,7 +37,7 @@ Run each replicate as its own `delegate_task` with `mode: "async"`, `isolation: 
    - Condition A has the full current instructions and skills.
    - Condition B has domain-only instructions.
    - Condition C has minimal root instructions only, with zero skills and zero extra docs.
-4. Audit every run's thread with `t3_thread_read` for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
+4. Audit every run's thread with `t3_thread_read` and `view: "activity"` for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
 5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, picked from `orchestrator_capabilities`, counterbalancing order for pairwise comparisons.
 
 ## 4. Report, prune by the rule, and encode failures
